@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Analyst Was Replaced | Toni Ciobanu</title>
+    <meta name="description" content="Learn SQL, R and Python by flying a farm drone. A 114-level practice game, built with AI, that I run on my own server and use to train for analyst work.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://toniciobanu.github.io/Portfolio/analyst-was-replaced/">
+    <meta property="og:title" content="The Analyst Was Replaced: learning SQL by flying a farm drone">
+    <meta property="og:description" content="Learn SQL, R and Python by flying a farm drone. A 114-level practice game, built with AI, that I run on my own server and use to train for analyst work.">
+    <meta property="og:image" content="https://toniciobanu.github.io/Portfolio/assets/images/og/analyst-was-replaced.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="627">
+    <meta property="og:image:alt" content="A SQL query on the left and an isometric farm at night on the right, with the missed tiles outlined">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+<header class="site-header">
+    <div class="wrap">
+        <a class="brand" href="../index.html">Toni <span>Ciobanu</span></a>
+        <nav><a href="../index.html#projects">← All projects</a></nav>
+    </div>
+</header>
+
+<main>
+<section class="page-head">
+    <div class="wrap">
+        <div class="eyebrow">Case study · AI-assisted build · In progress</div>
+        <h1>The Analyst Was Replaced: learning SQL by flying a farm drone</h1>
+        <p class="lead">I kept stalling on SQL courses, so I made practice into a game. You write a query, and the rows it returns are the tiles a drone visits.</p>
+        <div class="facts">
+            <div><span>Covers</span>SQL, R and Python for entry-level analyst work</div>
+            <div><span>Built with</span>DuckDB, Node.js, R, pandas</div>
+            <div><span>My role</span>Idea, direction, hosting, and player one</div>
+            <div><span>AI's role</span>Claude wrote the code</div>
+        </div>
+        <div class="actions">
+            <a class="btn primary" href="https://github.com/ToniCiobanu/analyst-was-replaced">Code on GitHub</a>
+        </div>
+        <div class="toc">
+            <a href="#how">How it plays</a><a href="#worlds">The levels</a><a href="#code">My code</a><a href="#checking">Checking answers</a>
+            <a href="#data">My practice data</a><a href="#limits">Limits</a><a href="#role">How I built it</a>
+        </div>
+    </div>
+</section>
+
+<section id="how">
+    <div class="wrap">
+        <h2>Rows are tiles</h2>
+        <p class="section-intro">A result set is hard to picture when you're new to SQL. Here, every row your query returns is a place on the farm, so a wrong <code>WHERE</code> clause is something you can see.</p>
+        <div class="gallery">
+            <figure class="wide"><img src="img/miss.webp" width="1500" height="900" alt="A wrong answer. The query filters water under 25 instead of 40, and three missed tiles are outlined on the farm."><figcaption>A wrong answer: the query asked for water under 25 instead of 40. The dashed tiles are the ones it missed. The bar underneath counts the rows left after each step: 120, then 14, then 2.</figcaption></figure>
+            <figure class="wide"><img src="img/phone.webp" width="1500" height="1336" loading="lazy" alt="Two phone screens: a query that finds two of five goal tiles, and the corrected query with the level solved"><figcaption>It works on a phone too. On the left, the query reaches two of the five goal tiles. On the right, it is fixed and the level is solved.</figcaption></figure>
+        </div>
+    </div>
+</section>
+
+<section id="worlds">
+    <div class="wrap">
+        <h2>114 levels in 9 worlds</h2>
+        <p class="section-intro">The order follows what entry-level analyst work asks for, starting with <code>SELECT</code>. Solved levels grow weeds after a few days, so you have to come back and solve them again.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>World</th><th>Language</th><th>Levels</th><th>What it teaches</th></tr></thead>
+                <tbody>
+<tr><td>1. The Field</td><td><span class="pill">SQL</span></td><td>12</td><td>SELECT, WHERE, ORDER BY</td></tr>
+<tr><td>2. The Silo</td><td><span class="pill">SQL</span></td><td>12</td><td>GROUP BY, HAVING, CASE, rates</td></tr>
+<tr><td>3. The Crossroads</td><td><span class="pill">SQL</span></td><td>15</td><td>Joins, dates, messy text, NOT IN and fan-out traps</td></tr>
+<tr><td>4. The Observatory</td><td><span class="pill">SQL</span></td><td>15</td><td>Window functions</td></tr>
+<tr><td>5. The Greenhouse</td><td><span class="pill blue">R</span></td><td>18</td><td>dplyr and the tidyverse</td></tr>
+<tr><td>6. The Paint Barn</td><td><span class="pill blue">R</span></td><td>7</td><td>ggplot2</td></tr>
+<tr><td>7. The Lab</td><td><span class="pill blue">R</span></td><td>18</td><td>Inference, regression, logistic regression</td></tr>
+<tr><td>8. The Workshop</td><td><span class="pill red">Python</span></td><td>13</td><td>Dicts, functions, pandas</td></tr>
+<tr><td>9. The Harvest Festival</td><td><span class="pill">All three</span></td><td>4</td><td>One question answered in each language</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="code">
+    <div class="wrap narrow">
+        <h2>My code: the boss fights</h2>
+        <p>Each world ends in a boss level that combines everything before it, with no new lesson to lean on. These are the two I've beaten so far.</p>
+
+        <h3 style="margin-top:28px">World 1 boss: Storm warning <span class="pill">Solved with a hint</span></h3>
+        <p><strong>The task:</strong> a storm is coming and the drone has time for eight tiles. Find the ripe ones on clay or sand with a working sensor, skip the cactus, and return the eight wettest.</p>
+        <p>My filters were right the first time and left 16 good tiles. My sort was wrong:</p>
+<pre class="code"><span class="c">-- My first try: driest tiles first, because DESC only applies to plot_id</span>
+<span class="k">ORDER BY</span> water, plot_id <span class="k">desc</span>
+
+<span class="c">-- My fix: wettest first, ties broken by the lowest plot_id</span>
+<span class="k">ORDER BY</span> water <span class="k">desc</span>, plot_id <span class="k">asc</span></pre>
+        <p><strong>What I learned:</strong> <code>LIMIT 8</code> keeps the first eight rows after sorting, so I had kept the eight driest. There was no error and the row count was right, but the answer was wrong. Now I check the first row whenever I use <code>LIMIT</code>. Claude pointed me to the line, and I worked out the fix.</p>
+
+        <h3 style="margin-top:36px">World 2 boss: 45,211 real phone calls <span class="pill">Solved on my own</span></h3>
+        <p><strong>The task:</strong> using a real Portuguese bank's call records, find out whether education goes with saying yes to a term deposit. Count only clients with money in their account, and drop groups under 2,000 clients.</p>
+<pre class="code"><span class="k">SELECT</span> education, <span class="k">COUNT</span>(*) <span class="k">AS</span> clients,
+       <span class="k">ROUND</span>(((<span class="k">SUM</span>(<span class="k">CASE WHEN</span> y <span class="k">THEN</span> 1 <span class="k">ELSE</span> 0 <span class="k">END</span>) / <span class="k">COUNT</span>(*)) * 100), 1) <span class="k">AS</span> conv_pct
+<span class="k">FROM</span> bank
+<span class="k">WHERE</span> balance &gt; 0
+<span class="k">GROUP BY</span> education
+<span class="k">HAVING COUNT</span>(education) &gt;= 2000
+<span class="k">ORDER BY</span> conv_pct <span class="k">desc</span>;</pre>
+        <div class="gallery">
+            <figure class="wide"><img src="img/boss2.webp" width="1500" height="900" loading="lazy" alt="The World 2 boss solved in the game: the query on the left, and bars for tertiary, secondary and primary education on the right"><figcaption>The same query in the game. The labels beside the code show the rows shrinking: 45,211 calls, 37,931 with money in the account, 4 groups, then 3.</figcaption></figure>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>education</th><th>clients</th><th>conv_pct</th></tr></thead>
+                <tbody>
+                    <tr><td>tertiary</td><td>11,455</td><td>15.9</td></tr>
+                    <tr><td>secondary</td><td>19,171</td><td>11.4</td></tr>
+                    <tr><td>primary</td><td>5,707</td><td>9.3</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p><strong>What it says:</strong> among clients with money in their account, 15.9% of those with a university-level education said yes, against 9.3% with primary education. That's a link, not proof that education causes it.</p>
+        <p><strong>What I'd change:</strong> this works in DuckDB, but Postgres and SQL Server drop the decimals when they divide whole numbers, so every rate would come out as 0. Multiplying by <code>100.0</code> before dividing fixes that. I'd also use <code>COUNT(*)</code> in the <code>HAVING</code>, because <code>COUNT(education)</code> skips NULLs.</p>
+    </div>
+</section>
+
+<section id="checking">
+    <div class="wrap narrow">
+        <h2>How it knows you're right</h2>
+        <p>The easy way to cheat a practice tool is to type in the answer you can see. Two things guard against that.</p>
+        <h3 style="margin-top:20px">1. A second, hidden farm</h3>
+        <p>Every answer also runs on a copy of the farm with the same tables and different numbers. A query that hardcodes the visible answer fails there.</p>
+<pre class="code"><span class="c">-- Matches the farm you can see, fails the hidden one</span>
+<span class="k">SELECT</span> plot_id, water <span class="k">FROM</span> plots <span class="k">WHERE</span> plot_id <span class="k">IN</span> (...);
+
+<span class="c">-- Works on both, because it describes the rule</span>
+<span class="k">SELECT</span> plot_id, water <span class="k">FROM</span> plots <span class="k">WHERE</span> crop = 'carrot' <span class="k">AND</span> water &lt; 40;</pre>
+        <h3>2. Mistakes it must reject</h3>
+        <p>The levels include 41 known wrong answers, such as using <code>COUNT(*)</code> where NULLs should be skipped. A test script checks that each correct solution passes and each wrong one fails.</p>
+    </div>
+</section>
+
+<section id="data">
+    <div class="wrap narrow">
+        <h2>The next part: I'm the dataset</h2>
+        <p>The game records each time I open a level, run code, take a hint or reveal an answer, with a timestamp. When I finish, I'll analyze that log myself.</p>
+        <div class="stats">
+            <div class="stat"><div class="value">24 / 114</div><div class="label">levels solved, Dec 29, 2026</div></div>
+            <div class="stat"><div class="value">2 / 9</div><div class="label">worlds finished</div></div>
+            <div class="stat"><div class="value">World 3</div><div class="label">now playing: joins</div></div>
+        </div>
+        <p>The questions I want to answer:</p>
+        <ul class="clean">
+            <li>Which topics took me the most failed attempts?</li>
+            <li>When I use a hint, do I pass the same level without one later?</li>
+            <li>Does my first-try pass rate go up from one world to the next?</li>
+        </ul>
+        <p class="caption">No results yet. I'll add them here, with the queries, once there's enough data to say something.</p>
+    </div>
+</section>
+
+<section id="limits">
+    <div class="wrap narrow">
+        <h2>What this doesn't show</h2>
+        <ul class="clean">
+            <li>It isn't proof that I've mastered SQL, R or Python. I'm using it to learn them, and I get hints from Claude on some levels.</li>
+            <li>The results will describe one learner, so they won't say whether the method works for anyone else.</li>
+            <li>Logging started after World 1, so attempt times for the first 12 levels are missing.</li>
+            <li>The game runs any code typed into it, so I keep it on my private network and there's no public demo.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="role">
+    <div class="wrap">
+        <div class="eyebrow">How I built it</div>
+        <h2>I directed it; AI wrote the code</h2>
+        <div class="split">
+            <div class="card">
+                <h3>What I did</h3>
+                <ul class="clean">
+                    <li>Came up with the idea after playing The Farmer Was Replaced</li>
+                    <li>Aimed it at the skills entry-level analyst jobs ask for</li>
+                    <li>Moved it from VS Code to the browser, so I can play from any device</li>
+                    <li>Run it on my <a href="../homelab.html">home server</a>, reachable only over Tailscale</li>
+                    <li>Solve the levels myself</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>What Claude did</h3>
+                <ul class="clean">
+                    <li>Wrote the game code, levels and lessons</li>
+                    <li>Added the attempt log</li>
+                    <li>Reviewed the project and caught a missing dataset credit</li>
+                    <li>Gives me hints when I'm stuck</li>
+                </ul>
+            </div>
+        </div>
+        <div class="disclosure"><strong>Credits:</strong> a fan project inspired by <a href="https://store.steampowered.com/app/2060160/The_Farmer_Was_Replaced/">The Farmer Was Replaced</a> and not connected to it. The farm data is made up. The bank data is real: the <a href="https://archive.ics.uci.edu/dataset/222/bank+marketing">Bank Marketing dataset</a> (S. Moro, P. Rita and P. Cortez, UCI Machine Learning Repository, CC BY 4.0).</div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <span>© 2026 Toni Ciobanu</span>
+        <a href="../index.html">Back to portfolio</a>
+    </div>
+</footer>
+</body>
+</html>
